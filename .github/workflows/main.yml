@@ -1,0 +1,22 @@
+name: Download File
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'لینک فایل'
+        required: true
+        type: string
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: دانلود فایل
+        run: |
+          curl -L -o myfile "${{ github.event.inputs.url }}"
+      - name: آپلود فایل
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloaded-file
+          path: myfile
